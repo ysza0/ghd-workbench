@@ -1,0 +1,29 @@
+# Spring AI 项目模板配置（密钥只用环境变量占位，禁止明文写 key）
+spring:
+  application:
+    name: my-spring-ai-app
+  ai:
+    model:
+      chat: ollama          # 用百炼时改 openai，并启用 pom 里 openai 依赖
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: qwen2.5:3b   # 按本机 ollama pull 的模型改
+      embedding:
+        model: nomic-embed-text
+    openai:
+      api-key: ${DASHSCOPE_API_KEY:}   # 环境变量注入，不用时留空
+      chat:
+        model: qwen-plus
+        base-url: https://dashscope.aliyuncs.com/compatible-mode
+  # 可选：对话记忆 MongoDB
+  # mongodb:
+  #   uri: mongodb://localhost:27017/my_spring_ai_app
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG
+    org.springframework.ai.chat.memory: DEBUG
